@@ -1,0 +1,23 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+package clock_pkg is
+    subtype hour24_t     is integer range 0 to 23;
+    subtype hour99_t     is integer range 0 to 99;
+    subtype min_sec_t    is integer range 0 to 59;
+    subtype bcd_t        is std_logic_vector(3 downto 0);
+    subtype seg7_t       is std_logic_vector(6 downto 0);
+    constant TEHRAN_OFFSET_H : integer := 3;
+    constant TEHRAN_OFFSET_M : integer := 30;
+    constant SEG_0     : seg7_t := "1111110";
+    constant SEG_1     : seg7_t := "0110000";
+    constant SEG_2     : seg7_t := "1101101";
+    constant SEG_3     : seg7_t := "1111001";
+    constant SEG_4     : seg7_t := "0110011";
+    constant SEG_5     : seg7_t := "1011011";
+    constant SEG_6     : seg7_t := "1011111";
+    constant SEG_7     : seg7_t := "1110000";
+    constant SEG_8     : seg7_t := "1111111";
+    constant SEG_9     : seg7_t := "1111011";
+    constant SEG_BLANK : seg7_t := "0000000";
+end package clock_pkg;
